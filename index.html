@@ -1,20 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="static/styles.css">
-    <title>Loan visualiser</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="static/styles.css">
+  <title>Loan Visualiser</title>
 </head>
+
 <body>
-    <div id="main-container">
-        <div id="grid">
-            <h1>Loan visualiser</h1>
-            <div id="inputs"></div>
-            <div id="line-chart"></div>
-            <div id="area-chart"></div>
-        </div>
+  <div id="main-container">
+    <h1>Loan Visualiser</h1>
+    <div id="grid">
+      <form id="loanForm">
+        <!-- Loan Amount -->
+        <label>
+          <span>Loan Amount ($):</span>
+          <input type="number" id="loanAmount" min="1000" step="1000" required placeholder="200000">
+        </label>
+        <br><br>
+        <!-- Interest Rate -->
+        <label>
+          <span>Annual Interest Rate (%):</span>
+          <input type="number" id="interestRate" min="0" step="0.01" required placeholder="5">
+        </label>
+        <br><br>
+        <!-- Loan Term -->
+        <label>
+          <span>Loan Term (Years):</span>
+          <select id="loanTerm" required>
+            <option value="5">5 Years</option>
+            <option value="10">10 Years</option>
+            <option value="15">15 Years</option>
+            <option value="20">20 Years</option>
+            <option value="25">25 Years</option>
+            <option value="30" selected>30 Years</option>
+          </select>
+        </label>
+        <br><br>
+        <!-- Submit button -->
+        <button type="submit" id="calculateBtn">Calculate and Visualise</button>
+      </form>
+      <div id="output"></div>
     </div>
-    <script type="module" src="static/app.js"></script>
+    <div id="line-chart"></div>
+    <div id="area-chart"></div>
+  </div>
+  <script type="module" src="static/app.js"></script>
 </body>
+
 </html>

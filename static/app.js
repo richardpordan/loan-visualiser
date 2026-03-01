@@ -14,16 +14,16 @@ const colors = [
 
 
 const dims = {
-    svg: { height: 500, width: 800, pad: 100 },
-  };
+  svg: { height: 500, width: 800, pad: 100 },
+};
 dims.title = {
   x: (dims.svg.width + dims.svg.pad) / 2,
   y: dims.svg.pad / 2
-}
+};
 dims.legend = {
   x: dims.svg.width - 100,
   y: dims.svg.pad / 4
-}
+};
 
 
 /**
@@ -93,11 +93,13 @@ function loanSchedule(principal, annualRate, years) {
     },
     schedule: schedule
   };
-}
+};
 
-function setupChart(element_id, title) {
-  const svg = d3.select(element_id)
-    .append('svg')
+function setupChart(element_id, title, loan) {
+  const container = d3.select(element_id);
+  container.selectAll("*").remove();
+
+  const svg = container.append('svg')
     .attr('width', dims.svg.width + dims.svg.pad * 2)
     .attr('height', dims.svg.height + dims.svg.pad * 2);
 
@@ -136,7 +138,7 @@ function setupChart(element_id, title) {
     xScale: xScale,
     yScale: yScale
   };
-}
+};
 
 
 function addLegend(svg, labels) {
@@ -158,13 +160,14 @@ function addLegend(svg, labels) {
       .attr("y", 14) // vertical align
       .text(label);
   });
-}
+};
 
 
 function drawLineChart(loan) {
   const chart = setupChart(
     '#line-chart', 
-    'Total paid back vs remaining principal'
+    'Total paid back vs remaining principal',
+    loan
   );
 
   const remainingPrincipalLine = d3.line()
@@ -194,13 +197,14 @@ function drawLineChart(loan) {
     .attr("stroke-width", 2);
 
   addLegend(chart.svg, ["Principal remaining", "Total paid"]);
-}
+};
 
 
 function drawAreaChart(loan) {
   const chart = setupChart(
     '#area-chart', 
-    'Payment towards interest vs amount owed'
+    'Payment towards interest vs amount owed',
+    loan
   );
 
   const stack = d3.stack()
@@ -225,13 +229,48 @@ function drawAreaChart(loan) {
     .attr("opacity", 0.7);
 
   addLegend(chart.svg, ["Principal paid", "Interest paid"]);
-}
+};
 
+function getUserInput() {
+  const input = {
+    loanAmount: parseFloat(document.getElementById('loanAmount').value),
+    interestRate: parseFloat(document.getElementById('interestRate').value)/100,
+    loanTerm: parseFloat(document.getElementById('loanTerm').value)
+  };
+
+  if (isNaN(input.loanAmount) || isNaN(input.interestRate) || isNaN(input.loanTerm)) {
+    alert("Please fill in all fields before calculating.");
+    return null;
+  };
+
+  return input;
+};
+
+function showOutput(loan) {
+  const outputArea = d3.select("#output");
+  outputArea.selectAll("*").remove();
+
+  outputArea.append('p')
+    .text(`Borrowed: ${loan.terms.principal}$`)
+  outputArea.append('p')
+    .text(`Monthly payment: ${loan.terms.monthlyPayment}$`)
+  outputArea.append('p')
+    .text(`Total paid back: ${loan.terms.totalPaid}$`)
+};
+
+function runVisualiser() {
+  const params = getUserInput();
+  if (!params) return;
+  const loan = loanSchedule(params.loanAmount, params.interestRate, params.loanTerm);
+  showOutput(loan);
+  drawAreaChart(loan);
+  drawLineChart(loan);
+};
+
+document.getElementById("calculateBtn").addEventListener("click", function (event) {
+  event.preventDefault();
+  runVisualiser();
+});
 
 const container = document.getElementById('main-container');
 container.style.maxWidth = `${dims.svg.width + dims.svg.pad * 2}px`;
-
-const loan = loanSchedule(200000, 0.05, 30); // $200k, 5% annual, 30 years
-
-drawAreaChart(loan);
-drawLineChart(loan);

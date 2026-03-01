@@ -15,6 +15,11 @@ h1 {
     margin: auto;
 }
 
+#grid {
+    display: grid;
+    grid-template-columns: auto auto;
+}
+
 text {
     font-size: 16px;
     /* fill: aliceblue; */
