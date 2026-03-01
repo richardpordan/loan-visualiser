@@ -129,8 +129,7 @@ function setupChart(element_id, title) {
     .attr('x', dims.title.x)
     .attr('y', dims.title.y)
     .attr('text-anchor', 'middle')
-    .attr('font-weight', 'bold')
-    .attr('fill', 'black');
+    .attr('font-weight', 'bold');
   
   return {
     svg: svg,
@@ -157,8 +156,7 @@ function addLegend(svg, labels) {
     legendRow.append("text")
       .attr("x", 24) // space between box and text
       .attr("y", 14) // vertical align
-      .text(label)
-      .attr("fill", "#000");
+      .text(label);
   });
 }
 
